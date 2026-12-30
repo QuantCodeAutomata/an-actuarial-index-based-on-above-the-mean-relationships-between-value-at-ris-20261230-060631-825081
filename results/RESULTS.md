@@ -124,7 +124,8 @@ The paper reports no numbers for these simulations. Files: `exp4_*.csv`, `exp4_m
 `danishuni` from the CASdatasets package (2,167 losses, 1980-1990, millions of DKK in 1985 prices).
 Thresholds 10 to 120, attachment pairs u2 = u1 + 15, single GPD fit above the 0.90 quantile (shape
 0.58, scale 4.51). Files: `exp5_*.csv`, `exp5_metrics.json`, `exp5_descriptive.png`,
-`exp5_mean_excess_theta_hill.png`, `exp5_decay_ratio_bounds.png`, `exp5_regimes.png`.
+`exp5_mean_excess_theta_hill.png`, `exp5_decay_ratio_bounds.png`, `exp5_regimes.png`. The text of
+Section 7 states no values of theta(u), so the comparison uses readings of the figures.
 
 | Metric | Paper (read from Figure) | This repository | Verdict |
 |---|---|---|---|
@@ -150,8 +151,7 @@ Thresholds 10 to 120, attachment pairs u2 = u1 + 15, single GPD fit above the 0.
 Regime labels: the shares depend on the smoothing window and the tolerance
 (`exp5_regime_shares.csv`; windows 10, 20, 30 million DKK, epsilon 0.1, 0.25, 0.5). In none of these
 combinations do the middle and upper ranges reproduce both labels of Figure 7. The curvature here does
-not show the oscillations of Figure 7 at the same amplitude; a kernel-hazard version of equation (27)
-produces oscillations of that kind. The paper specifies neither the smoother nor the labelling rule, so
+not show the oscillations of Figure 7 at the same amplitude. The paper specifies neither the smoother nor the labelling rule, so
 the cause of the label differences is not identified.
 
 Probability coordinates: the level-based theta at p equals theta(u) at u = VaR_p, so theta(0.975) is
