@@ -30,7 +30,7 @@ pinned commit and caches it in the system temporary directory, so the first run 
 
 ## Usage
 
-Python 3.12 or later. Run from the repository root:
+Python 3.12. Run from the repository root:
 
 ```bash
 pip install -r requirements.txt
