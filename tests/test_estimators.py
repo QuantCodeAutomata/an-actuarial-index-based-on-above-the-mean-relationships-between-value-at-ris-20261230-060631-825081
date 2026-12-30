@@ -65,9 +65,9 @@ def test_hill_recovers_pareto_tail_index() -> None:
     sample = np.random.default_rng(3).pareto(1.5, 200_000) + 1.0
     gamma = estimators.hill_estimator(sample, np.array([5000]))
     assert 1.0 / gamma[0] == pytest.approx(1.5, rel=0.05)
-    lower, upper = estimators.hill_bootstrap_band(
-        sample[:2000], np.array([50, 200]), np.random.default_rng(4), 100, 0.95)
-    assert np.all(lower < upper)
+    orders = np.array([100, 400])
+    lower, upper = estimators.hill_normal_band(np.array([1.5, 1.5]), orders, 0.95)
+    np.testing.assert_allclose(upper - lower, 2 * 1.5 * 1.959964 / np.sqrt(orders), rtol=1e-6)
 
 
 def test_hill_rejects_nonpositive_values_and_bad_orders() -> None:

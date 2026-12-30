@@ -105,3 +105,12 @@ def test_smoothed_derivatives_of_a_quadratic() -> None:
     assert second == pytest.approx(np.full(x.size, 2.0), abs=1e-6)
     with pytest.raises(ValueError):
         threshold.smoothed_derivatives(x[:5], 0.1, 2.0)
+
+
+def test_single_gpd_fit_curves_follow_threshold_stability() -> None:
+    sample = generate_synthetic.gpd_sample(np.random.default_rng(5), 0.25, 1.0, 100_000)
+    curves = threshold.gpd_single_fit_curves(sample, np.array([3.0, 6.0]), sample.mean(), 2.0)
+    np.testing.assert_allclose(curves["mean_excess"], 0.25 * np.array([3.0, 6.0]) + 1.0,
+                               rtol=0.1)
+    assert np.all(curves["decay"] < 0)
+    assert np.all(curves["curvature"] > (np.array([3.0, 6.0]) - sample.mean()) ** -2.0)

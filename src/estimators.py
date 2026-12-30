@@ -3,6 +3,7 @@
 import math
 
 import numpy as np
+from scipy import stats
 
 from src import config
 
@@ -86,14 +87,11 @@ def hill_estimator(sample: np.ndarray, orders: np.ndarray) -> np.ndarray:
     return np.cumsum(logs)[orders - 1] / orders - logs[orders]
 
 
-def hill_bootstrap_band(sample: np.ndarray, orders: np.ndarray, rng: np.random.Generator,
-                        replications: int, confidence: float) -> tuple[np.ndarray, np.ndarray]:
-    """Percentile bootstrap band of the tail index 1 / gamma_hat."""
-    values = _as_sample(sample)
-    draws = np.empty((replications, len(orders)))
-    for i in range(replications):
-        resample = rng.choice(values, size=values.size, replace=True)
-        draws[i] = 1.0 / hill_estimator(resample, orders)
-    tail = (1.0 - confidence) / 2.0
-    lower, upper = np.quantile(draws, [tail, 1.0 - tail], axis=0)
-    return lower, upper
+def hill_normal_band(tail_index: np.ndarray, orders: np.ndarray,
+                     confidence: float) -> tuple[np.ndarray, np.ndarray]:
+    """Asymptotic-normal band alpha (1 -/+ z / sqrt(k)) of the Hill tail index."""
+    if not 0 < confidence < 1:
+        raise ValueError("confidence must lie in (0, 1)")
+    half = stats.norm.ppf(0.5 + confidence / 2.0) / np.sqrt(np.asarray(orders, dtype=float))
+    tail_index = np.asarray(tail_index, dtype=float)
+    return tail_index * (1.0 - half), tail_index * (1.0 + half)

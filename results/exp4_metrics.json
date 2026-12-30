@@ -1,0 +1,15 @@
+{
+  "sample_size": 100000,
+  "replications": 200,
+  "max_rel_error_eq12_vs_definition": 4.440892098500626e-15,
+  "max_rel_error_threshold_vs_level_form": 1.5543122344752192e-15,
+  "max_abs_domain_error": 4.007905118896815e-14,
+  "max_rel_error_empirical_mean_excess": 0.06341418682670008,
+  "max_rel_error_decay_numeric": 7.92263879945132e-06,
+  "max_abs_curvature_numeric_error_scaled": 0.05764903982768482,
+  "all_decay_rates_negative": true,
+  "max_rel_error_ratio_integral": 5.551115123125783e-15,
+  "all_exact_ratios_within_bounds": true,
+  "min_share_empirical_within_bounds": 1.0,
+  "median_abs_rel_error_gpd_decay_vs_empirical": 0.0009862672045229393
+}

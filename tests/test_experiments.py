@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from data.generate_synthetic import lognormal_portfolio
-from exp import exp1, exp2, exp3
+from exp import exp1, exp2, exp3, exp4
 from src import config
 
 
@@ -33,3 +33,21 @@ def test_exp3_replication_satisfies_allocation_identities() -> None:
     components = pd.DataFrame(component_rows)
     assert components.groupby("p")["var_j_formula"].sum().to_numpy() == pytest.approx(
         levels["var"].to_numpy(), rel=0.03)
+
+
+def test_exp4_proposition6_holds_for_gpd() -> None:
+    model = exp4.gpd_loss_model(0.25, 1.0)
+    row = exp4.proposition6_row(model, model.draw(np.random.default_rng(4), 100_000))
+    assert row["max_rel_error_eq12_vs_definition"] < 1e-6
+    assert row["max_rel_error_threshold_vs_level_form"] < 1e-10
+    assert row["fitted_alpha"] == pytest.approx(0.25, abs=0.1)
+
+
+@pytest.mark.parametrize("alpha, increasing", [(0.5, 1.0), (-0.5, 0.0)])
+def test_exp4_regimes_follow_the_mean_excess_slope(alpha: float, increasing: float) -> None:
+    model = exp4.gpd_loss_model(alpha, 1.0)
+    data = exp4.curves(model, model.draw(np.random.default_rng(5), 100_000))
+    rows = pd.DataFrame(exp4.regime_rows(model, data))
+    exact = rows[rows["estimate"] == "exact"]
+    assert (exact["share_above_boundary"] == increasing).all()
+    assert (rows[rows["estimate"] == "gpd"]["share_sign_matches_exact"] > 0.9).all()

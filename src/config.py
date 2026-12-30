@@ -174,34 +174,59 @@ EXP4_SAMPLE_SIZE = 100_000
 EXP4_REPLICATIONS = 200
 # Tolerances of the transition regime (dimensionless); paper Remark 9, values not specified in the paper.
 TRANSITION_EPSILONS = (0.1, 0.25, 0.5)
+# Relative step (fraction of u - mu) of the finite-difference check of equations (24) and (27); numerical setting.
+EXP4_DIFF_STEP = 1e-4
+# Relative slack of the bound checks (dimensionless); numerical setting.
+BOUND_RTOL = 1e-10
+# Highest level of the GPD-versus-empirical summary metric (dimensionless); not specified in the paper.
+EXP4_FIT_REPORT_LEVEL = 0.975
+# Affine sub-cases (name, alpha, beta, tail family, tail parameters) of paper Section 3; parameter values not specified in the paper.
+GPD_SUBCASES = (
+    ("Exponential(lambda=1)", 1e-9, 1.0, "exponential", 1.0),
+    ("Pareto II(a=3, kappa=2)", 0.5, 1.0, "pareto", (3.0, 2.0)),
+    ("Rescaled Beta(c=3, omega=4)", -0.25, 1.0, "beta", (3.0, 4.0)),
+    ("Uniform[0, 2]", -0.5, 1.0, "beta", (1.0, 2.0)),
+)
+# Scaled curvature below minus this value switches the axis to symmetric-log with this linear width; plotting setting.
+CURVATURE_PLOT_LINTHRESH = 3.0
 # Non-affine mean-excess comparison model: LogNormal sigma (dimensionless); not specified in the paper.
 EXP4_LOGNORMAL_SIGMA = 1.0
+# Savitzky-Golay window of the empirical mean-excess slope as a fraction of the grid range; not specified in the paper.
+EXP4_SMOOTHING_FRACTION = 0.3
 
 # --- Experiment 5: Danish fire losses (paper Section 7) ------------------------
 # Mean-excess plot thresholds in million DKK: first, last and step; not specified in the paper.
 DANISH_U_MIN = 1.0
 DANISH_U_MAX = 120.0
 DANISH_U_STEP = 0.5
-# Smallest threshold of the theta, decay, ratio and curvature curves (million DKK); paper Figures 5-7 start near 5.
-DANISH_THETA_U_MIN = 5.0
+# Theta curve: first threshold (million DKK); paper Figure 5 starts near 10.
+DANISH_THETA_U_MIN = 10.0
+# Level whose quantile is the first threshold of the decay and ratio curves (dimensionless); paper Figure 6.
+DANISH_DECAY_LEVEL = 0.90
+# Largest threshold of the decay and ratio curves (million DKK); paper Figure 6.
+DANISH_DECAY_U_MAX = 57.0
+# Threshold range of the curvature panels (million DKK); paper Figure 7.
+DANISH_CURVE_U_MIN = 10.0
+DANISH_CURVE_U_MAX = 120.0
+# Threshold ranges labelled e' > 0, transition and e' ~ 0 in paper Figure 7 (million DKK).
+PAPER_REGIME_RANGES = ((10.0, 35.5), (35.5, 69.0), (69.0, 120.0))
 # Fewest exceedances for an empirical curve point (count); not specified in the paper.
 DANISH_MIN_EXCEEDANCES = 3
 # Fewest exceedances for a GPD fit (count); not specified in the paper.
 GPD_MIN_EXCEEDANCES = 10
 # Thresholds reported in the comparison tables (million DKK); paper Figures 5-6.
 DANISH_REPORT_THRESHOLDS = (10.0, 20.0, 30.0, 40.0, 50.0, 60.0)
-# Upper attachment level is u + this offset in the ratio bounds (million DKK); not specified in the paper.
-RATIO_OFFSET = 10.0
-# Range of the lower attachment level in the ratio bounds (million DKK); paper Figure 6 shows 5 to 55.
-RATIO_U_MIN = 5.0
-RATIO_U_MAX = 55.0
+# Upper attachment level is u + this offset in the ratio bounds (million DKK); not specified in the
+# paper, value that reproduces the ratio and lower bound of Figure 6.
+RATIO_OFFSET = 15.0
+# Level whose quantile is the base threshold of the single GPD fit (dimensionless); not specified in the paper.
+GPD_FIT_LEVEL = 0.90
 # Numbers of upper order statistics of the Hill plot: first and last (count); paper Figure 5.
 HILL_K_MIN = 10
 HILL_K_MAX = 2000
 # Values of k reported in the Hill table (count); paper Figure 5.
 HILL_REPORT_K = (10, 20, 50, 100, 200, 500, 1000, 2000)
-# Bootstrap replications and confidence level of the Hill band; not specified in the paper.
-HILL_BOOTSTRAP = 500
+# Confidence level of the asymptotic-normal Hill band (dimensionless); paper Figure 5 shows a band.
 HILL_CONFIDENCE = 0.95
 # Savitzky-Golay window (million DKK) and polynomial order for derivatives of log theta; not specified in the paper.
 SMOOTHING_WINDOW = 20.0
@@ -211,6 +236,6 @@ SMOOTHING_POLYORDER = 3
 CURVATURE_REPORT_THRESHOLDS = (5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100)
 # Probability levels of the level-based theta curve: first, last (dimensionless); paper Figure 7.
 DANISH_P_MIN = 0.95
-DANISH_P_MAX = 0.995
+DANISH_P_MAX = 0.998
 # Levels of the probability-coordinate table (dimensionless); paper Figure 7.
 DANISH_P_REPORT = (0.95, 0.955, 0.96, 0.965, 0.97, 0.975, 0.98, 0.99)

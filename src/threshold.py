@@ -140,6 +140,27 @@ def gpd_curves(sample: np.ndarray, thresholds: np.ndarray,
     }
 
 
+def gpd_single_fit_curves(sample: np.ndarray, thresholds: np.ndarray, mu: float,
+                          base: float) -> dict[str, np.ndarray]:
+    """GPD-based decay rate and curvature from one fit to the excesses over ``base``.
+
+    By threshold stability the fitted mean excess is (scale + shape (u - base))/(1 - shape).
+    """
+    thresholds = np.asarray(thresholds, dtype=float)
+    shape, scale = fit_gpd(sample, base)
+    if shape >= 1.0:
+        raise ValueError("the fitted GPD has an infinite mean excess")
+    mean_excess = (scale + shape * (thresholds - base)) / (1.0 - shape)
+    slope = np.full(thresholds.shape, shape / (1.0 - shape))
+    return {
+        "shape": np.full(thresholds.shape, shape),
+        "scale": np.full(thresholds.shape, scale),
+        "mean_excess": mean_excess,
+        "decay": decay_rate(mean_excess, thresholds, mu),
+        "curvature": curvature(mean_excess, slope, thresholds, mu),
+    }
+
+
 def smoothed_derivatives(values: np.ndarray, step: float,
                          window: float) -> tuple[np.ndarray, np.ndarray]:
     """First and second derivative of a uniformly spaced curve (Savitzky-Golay).
