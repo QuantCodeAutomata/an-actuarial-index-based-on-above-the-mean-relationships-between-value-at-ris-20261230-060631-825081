@@ -75,3 +75,10 @@ def test_hill_rejects_nonpositive_values_and_bad_orders() -> None:
         estimators.hill_estimator(np.array([-1.0, 2.0, 3.0]), np.array([1]))
     with pytest.raises(ValueError):
         estimators.hill_estimator(np.array([1.0, 2.0, 3.0]), np.array([3]))
+
+
+def test_hill_kth_threshold_convention() -> None:
+    sample = np.exp(np.array([0.0, 1.0, 2.0, 4.0]))
+    orders = np.array([2])
+    assert estimators.hill_estimator(sample, orders)[0] == pytest.approx(3.0 - 1.0)
+    assert estimators.hill_estimator(sample, orders, True)[0] == pytest.approx(3.0 - 2.0)

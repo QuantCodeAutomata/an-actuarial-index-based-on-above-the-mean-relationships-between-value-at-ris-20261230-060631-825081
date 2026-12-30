@@ -75,8 +75,13 @@ def kernel_smooth(levels: np.ndarray, theta_hat: np.ndarray, targets: np.ndarray
     return weights @ theta_hat[valid] / weights.sum(axis=1)
 
 
-def hill_estimator(sample: np.ndarray, orders: np.ndarray) -> np.ndarray:
-    """gamma_hat(k) = k^-1 sum_{i<=k} log X_(n-i+1) - log X_(n-k) for each k."""
+def hill_estimator(sample: np.ndarray, orders: np.ndarray,
+                   threshold_is_kth_largest: bool = False) -> np.ndarray:
+    """gamma_hat(k) = k^-1 sum_{i<=k} log X_(n-i+1) - log X_(n-k) for each k.
+
+    With ``threshold_is_kth_largest`` the threshold is X_(n-k+1) instead of
+    X_(n-k), the convention of R ``evir::hill``.
+    """
     values = _as_sample(sample)
     if np.any(values <= 0):
         raise ValueError("the Hill estimator needs positive observations")
@@ -84,7 +89,8 @@ def hill_estimator(sample: np.ndarray, orders: np.ndarray) -> np.ndarray:
     orders = np.asarray(orders, dtype=int)
     if np.any((orders < 1) | (orders >= values.size)):
         raise ValueError("orders must satisfy 1 <= k < n")
-    return np.cumsum(logs)[orders - 1] / orders - logs[orders]
+    thresholds = logs[orders - 1] if threshold_is_kth_largest else logs[orders]
+    return np.cumsum(logs)[orders - 1] / orders - thresholds
 
 
 def hill_normal_band(tail_index: np.ndarray, orders: np.ndarray,

@@ -182,10 +182,18 @@ def threshold_table(sample: np.ndarray, mu: float, decay: dict) -> pd.DataFrame:
 
 
 def hill_table(sample: np.ndarray, orders: np.ndarray) -> pd.DataFrame:
-    """Hill tail index 1/gamma_hat(k) with its asymptotic-normal band."""
-    tail_index = 1.0 / estimators.hill_estimator(sample, orders)
-    lower, upper = estimators.hill_normal_band(tail_index, orders, config.HILL_CONFIDENCE)
-    return pd.DataFrame({"k": orders, "tail_index": tail_index, "lower": lower, "upper": upper})
+    """Hill tail index 1/gamma_hat(k) and its asymptotic-normal band.
+
+    ``tail_index`` takes X_(n-k) as threshold; the ``kth_threshold`` columns take
+    X_(n-k+1), which reproduces the curve and band of Figure 5.
+    """
+    table = {"k": orders}
+    for suffix, kth_largest in (("", False), ("_kth_threshold", True)):
+        tail_index = 1.0 / estimators.hill_estimator(sample, orders, kth_largest)
+        lower, upper = estimators.hill_normal_band(tail_index, orders, config.HILL_CONFIDENCE)
+        table.update({f"tail_index{suffix}": tail_index, f"lower{suffix}": lower,
+                      f"upper{suffix}": upper})
+    return pd.DataFrame(table)
 
 
 def plot_descriptive(losses: np.ndarray) -> None:
@@ -220,9 +228,12 @@ def plot_diagnostics(losses: np.ndarray, mu: float) -> None:
     second.legend()
     orders = np.arange(config.HILL_K_MIN, min(config.HILL_K_MAX, losses.size - 1) + 1)
     hill = hill_table(losses, orders)
-    third.fill_between(orders, hill["lower"], hill["upper"], color="lightgrey",
-                       label=f"{config.HILL_CONFIDENCE:.0%} band")
-    third.plot(orders, hill["tail_index"], color="black", label="1 / Hill estimate")
+    third.fill_between(orders, hill["lower_kth_threshold"], hill["upper_kth_threshold"],
+                       color="lightgrey", label=f"{config.HILL_CONFIDENCE:.0%} band")
+    third.plot(orders, hill["tail_index_kth_threshold"], color="black",
+               label="threshold X_(n-k+1)")
+    third.plot(orders, hill["tail_index"], color="tab:red", linestyle="--", linewidth=0.8,
+               label="threshold X_(n-k)")
     third.set(title="Hill plot", xlabel="upper order statistics k", ylabel="tail index",
               xscale="log")
     third.legend()
@@ -315,6 +326,8 @@ def main() -> dict:
             empirical_theta(losses, uniform_grid(10.0, 60.0, 1.0), mu)["theta"]) > 0)),
         "hill_tail_index_min": hill_all["tail_index"].min(),
         "hill_tail_index_max": hill_all["tail_index"].max(),
+        "hill_kth_threshold_min": hill_all["tail_index_kth_threshold"].min(),
+        "hill_kth_threshold_max": hill_all["tail_index_kth_threshold"].max(),
         "decay_rate_all_negative": bool(np.all(decay["empirical"] < 0)),
         "max_rel_gap_gpd_single_vs_empirical_decay":
             np.max(np.abs(decay["gpd_single"] / decay["empirical"] - 1)),
