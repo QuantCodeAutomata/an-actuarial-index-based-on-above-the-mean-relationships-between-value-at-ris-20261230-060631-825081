@@ -71,7 +71,9 @@ same smoother to the exact profile gives a VaR-ratio error of 0.359
 
 Three LogNormal components (log-sigma 0.3, 0.6, 1.0) with a Gaussian copula (correlation 0, 0.5,
 0.9), p = 0.95, 0.99, 0.995, 1,000,000 scenarios and 50 replications (Section 4). The paper reports no
-numbers for this section. Files: `exp3_*.csv`, `exp3_metrics.json`, `exp3_upper_bounds.png`,
+numbers for this section. VaR_j = E[X_j | X = VaR_p] is estimated by local-linear Gaussian-kernel
+regression; since the components add up to the regressor, these estimates add up to VaR_p, so the
+equation (19) row holds by construction. Files: `exp3_*.csv`, `exp3_metrics.json`, `exp3_upper_bounds.png`,
 `exp3_var_contribution_stability.png`.
 
 | Metric | Paper statement | This repository | Verdict |
@@ -79,12 +81,13 @@ numbers for this section. Files: `exp3_*.csv`, `exp3_metrics.json`, `exp3_upper_
 | FES_p(X; theta_p(X)) vs. VaR_p(X), max relative gap | equal (equation 18) | 3.3e-16 | reproduced |
 | FES contributions add up to FES, max relative error | equal (Proposition 7) | 3.6e-14 | reproduced |
 | FES contribution vs. numerical derivative, max relative error | equation (17) | 1.9e-4 | reproduced |
-| Sum of theta contributions (equation 19) relative to the sum of their absolute values | zero (Proposition 9) | at most 4.3% | reproduced up to the kernel error of VaR_j |
-| Sum of kernel VaR_j vs. VaR, max relative gap | full allocation | 1.1e-3 | reproduced |
-| Sum of equation (20) VaR_j vs. VaR, max relative gap | full allocation | 9.7e-3 | reproduced |
-| Equation (20) vs. kernel VaR_j, max gap in Monte Carlo standard deviations | equal (Proposition 8(ii)) | 0.24 | reproduced |
-| Standard deviation of equation (20) over kernel estimate (range; median) | equation (20) is more stable (Remark 7) | 1.07 to 5.08; 1.73 | not reproduced |
-| RMSE of equation (20) over kernel estimate, median | more accurate | 1.72 | not reproduced |
+| Sum of theta contributions (equation 19), relative to the sum of their absolute values | zero (Proposition 9) | at most 3.2e-13 | reproduced |
+| Sum of theta contributions from numerical differentiation, same measure | zero (Proposition 9) | 0.05 to 0.40 across the nine cases | not reproduced (differencing noise) |
+| Sum of kernel VaR_j vs. VaR, max relative gap | full allocation | 2.8e-15 | reproduced |
+| Sum of equation (20) VaR_j (numerical theta_j) vs. VaR, max relative gap | full allocation | 9.7e-3 | reproduced |
+| Equation (20) vs. kernel VaR_j, max gap in Monte Carlo standard deviations | equal (Proposition 8(ii)) | 0.25 | reproduced |
+| Standard deviation of equation (20) over kernel estimate (range; median) | equation (20) is more stable (Remark 7) | 1.06 to 5.13; 1.74 | not reproduced |
+| RMSE of equation (20) over kernel estimate, median | more accurate | 1.73 | not reproduced |
 | VaR <= sum FES_i <= sum ES_i, share of replications | holds (Proposition 10) | 1.00 | reproduced |
 | Position of sum FES_i between VaR and sum ES_i | less conservative than sum ES (Remark 8) | 0.04 to 0.33 | reproduced |
 | Sign rule of Remark 6 | holds | one violation, in a case with VaR_j below E[X_j]; none with VaR_j above E[X_j] | reproduced where VaR_j > E[X_j] |
@@ -168,8 +171,9 @@ u = 10 to 120 had been relabelled linearly as p = 0.95 to 0.999.
   correction, bandwidth 1.06 sd(p_k) m^(-1/5), with 0.25 and 0.5 times this value as sensitivity cases.
 - Consistency, allocation and threshold simulations: models, sample sizes, replications, levels,
   dependence, bandwidths, derivative steps and tolerances are not specified in the paper
-  (`src/config.py`). The theta contributions are computed from equation (19) with kernel estimates of
-  VaR_j, and by finite differences for the route of equation (20).
+  (`src/config.py`). VaR_j is estimated by local-linear Gaussian-kernel regression. The theta
+  contributions are computed from equation (19) with these estimates, and by finite differences for the
+  route of equation (20).
 - Curvature (Sections 5 and 7): equation (27) with a Savitzky-Golay estimate of the slope of the
   empirical mean excess. A smoothed second difference of log theta is reported as a sensitivity case.
 - GPD-based curves: maximum-likelihood fit; the paper does not specify the method or threshold. For the
@@ -184,6 +188,8 @@ u = 10 to 120 had been relabelled linearly as p = 0.95 to 0.999.
 ## Not reproduced
 
 - Table 1: the entries for Pareto II(2), (4) and (10) at p = 0.95 (they disagree with Example 8).
+- Proposition 9 for theta contributions obtained by numerical differentiation (they sum to zero only up
+  to differencing noise).
 - Remark 7: the lower variance of VaR contributions from equation (20) compared with kernel estimation.
 - Section 7: the departures from the Proposition 11 bounds (Figure 6), the transition and e' ~ 0 labels
   of the middle and upper threshold ranges (Figure 7), and the lower, probability-level panels of

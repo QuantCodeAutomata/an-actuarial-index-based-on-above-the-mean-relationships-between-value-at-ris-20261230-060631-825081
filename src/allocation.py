@@ -80,14 +80,27 @@ def es_contributions(components: np.ndarray, aggregate: np.ndarray, var: float) 
 
 def var_contributions_kernel(components: np.ndarray, aggregate: np.ndarray, var: float,
                              bandwidth: float, truncation: float) -> np.ndarray:
-    """Nadaraya-Watson estimate of E[X_j | X = VaR_p(X)] with a Gaussian kernel."""
+    """Local-linear estimate of E[X_j | X = VaR_p(X)] with a Gaussian kernel.
+
+    Because the components add up to the regressor, the estimates add up to
+    VaR_p(X), so the full allocation of Proposition 9 holds in every sample.
+    """
     if bandwidth <= 0:
         raise ValueError("bandwidth must be positive")
     window = np.abs(aggregate - var) <= truncation * bandwidth
-    if not window.any():
-        raise ValueError("no scenario inside the kernel window")
-    weights = np.exp(-0.5 * ((aggregate[window] - var) / bandwidth) ** 2)
-    return weights @ components[window] / weights.sum()
+    if np.count_nonzero(window) < 2:
+        raise ValueError("fewer than two scenarios inside the kernel window")
+    distance = aggregate[window] - var
+    weights = np.exp(-0.5 * (distance / bandwidth) ** 2)
+    centre = weights @ distance / weights.sum()
+    deviation = distance - centre
+    spread = weights @ deviation ** 2
+    if spread <= 0:
+        raise ValueError("no variation of the aggregate inside the kernel window")
+    local = components[window]
+    mean = weights @ local / weights.sum()
+    slope = (weights * deviation) @ local / spread
+    return mean - centre * slope
 
 
 def perturbed_measures(components: np.ndarray, aggregate: np.ndarray, levels: tuple[float, ...],

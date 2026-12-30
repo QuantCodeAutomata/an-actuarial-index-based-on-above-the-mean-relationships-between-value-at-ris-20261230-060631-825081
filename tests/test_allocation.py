@@ -80,7 +80,10 @@ def test_kernel_contributions_add_up_near_var() -> None:
     aggregate = x.sum(axis=1)
     ((var, _),) = allocation.tail_measures(aggregate, (P,))
     parts = allocation.var_contributions_kernel(x, aggregate, var, 0.01 * var, 5.0)
-    assert parts.sum() == pytest.approx(var, rel=2e-3)
+    assert parts.sum() == pytest.approx(var, rel=1e-10)
+    comonotone = np.column_stack([0.25 * aggregate, 0.75 * aggregate])
+    split = allocation.var_contributions_kernel(comonotone, aggregate, var, 0.01 * var, 5.0)
+    assert split == pytest.approx([0.25 * var, 0.75 * var], rel=1e-10)
     with pytest.raises(ValueError):
         allocation.var_contributions_kernel(x, aggregate, var, 0.0, 5.0)
 
