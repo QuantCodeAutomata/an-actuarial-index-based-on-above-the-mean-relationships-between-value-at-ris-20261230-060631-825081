@@ -1,0 +1,29 @@
+{
+  "scenarios": 1000000,
+  "replications": 50,
+  "max_abs_fes_at_theta_rel_gap": 3.3306690738754696e-16,
+  "max_abs_fes_allocation_rel_error": 3.552713678800501e-14,
+  "max_fes_contribution_derivative_rel_error": 0.00019435868135819767,
+  "max_abs_sum_theta_eq19": 0.00011504826859365207,
+  "max_abs_sum_theta_numeric": 0.0008620513687565556,
+  "min_mean_sum_abs_theta_eq19": 0.00023705293542174128,
+  "max_abs_sum_var_j_kernel_rel_gap": 0.0011279626231140982,
+  "max_abs_sum_var_j_formula_rel_gap": 0.009651504037741399,
+  "max_formula_kernel_gap_in_std": 0.24035577532163244,
+  "std_ratio_formula_to_kernel_range": [
+    1.065489256580387,
+    5.08433771425031
+  ],
+  "std_ratio_formula_to_kernel_median": 1.730494982448871,
+  "share_cases_formula_less_variable": 0.0,
+  "rmse_ratio_formula_to_kernel_median": 1.7229622458923428,
+  "share_cases_formula_lower_rmse": 0.0,
+  "min_share_bound_chain_holds": 1.0,
+  "fes_bound_position_range": [
+    0.039484807413480955,
+    0.3338930084279384
+  ],
+  "min_share_sign_rule_holds": 0.98,
+  "max_abs_var_rel_error_vs_reference": 0.0007541808573359177,
+  "max_abs_theta_rel_error_vs_reference": 0.0032617760389106465
+}
