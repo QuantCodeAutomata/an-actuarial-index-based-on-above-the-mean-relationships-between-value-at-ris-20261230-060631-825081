@@ -1,0 +1,56 @@
+{
+  "n": 2167,
+  "mean": 3.385088303645593,
+  "theta_at_thresholds": {
+    "10": 0.10707817543766554,
+    "20": 0.024636837056637943,
+    "30": 0.011158280448622956,
+    "40": 0.0066210150501878305,
+    "50": 0.004353139307694052,
+    "60": 0.0031465149555376343
+  },
+  "theta_monotone_violations_u10_to_60": 0,
+  "hill_tail_index_min": 1.303023985604782,
+  "hill_tail_index_max": 1.9687416083955283,
+  "decay_rate_all_negative": true,
+  "max_rel_gap_gpd_single_vs_empirical_decay": 0.12338143646067523,
+  "median_rel_gap_gpd_single_vs_empirical_decay": 0.054490407153120535,
+  "ratio_at_first_attachment": 19.934287176593212,
+  "first_attachment": 5.541525800000003,
+  "share_ratios_within_bounds": 1.0,
+  "share_ratios_within_bounds_u_below_30": 1.0,
+  "share_ratios_within_bounds_u_from_30": 1.0,
+  "max_relative_bound_violation": 0.0,
+  "gpd_fit_at_q90": {
+    "shape": 0.5835060102584917,
+    "scale": 4.508051415044803
+  },
+  "curvature_at_u10": 0.026275696502467197,
+  "boundary_at_u10": 0.022853456659583427,
+  "regime_shares": [
+    {
+      "paper_range_label": "e' > 0",
+      "u_from": 10.0,
+      "u_to": 35.5,
+      "share_increasing": 0.9019607843137255,
+      "share_transition": 0.09803921568627451,
+      "share_decreasing": 0.0
+    },
+    {
+      "paper_range_label": "transition",
+      "u_from": 35.5,
+      "u_to": 69.0,
+      "share_increasing": 0.835820895522388,
+      "share_transition": 0.16417910447761194,
+      "share_decreasing": 0.0
+    },
+    {
+      "paper_range_label": "e' ~ 0",
+      "u_from": 69.0,
+      "u_to": 120.0,
+      "share_increasing": 0.024509803921568627,
+      "share_transition": 0.03431372549019608,
+      "share_decreasing": 0.9411764705882353
+    }
+  ]
+}

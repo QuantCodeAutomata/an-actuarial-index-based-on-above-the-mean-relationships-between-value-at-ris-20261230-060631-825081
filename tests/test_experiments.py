@@ -1,11 +1,11 @@
-"""Integration tests of the simulation-based experiment workflows on reduced samples."""
+"""Integration tests of the experiment workflows on reduced samples and the Danish losses."""
 
 import numpy as np
 import pandas as pd
 import pytest
 
 from data.generate_synthetic import lognormal_portfolio
-from exp import exp1, exp2, exp3, exp4
+from exp import exp1, exp2, exp3, exp4, exp5
 from src import config
 
 
@@ -51,3 +51,26 @@ def test_exp4_regimes_follow_the_mean_excess_slope(alpha: float, increasing: flo
     exact = rows[rows["estimate"] == "exact"]
     assert (exact["share_above_boundary"] == increasing).all()
     assert (rows[rows["estimate"] == "gpd"]["share_sign_matches_exact"] > 0.9).all()
+
+
+def test_exp5_ratios_respect_proposition11_and_decay_is_negative(danish: pd.DataFrame) -> None:
+    losses = danish["loss"].to_numpy()
+    mu = float(losses.mean())
+    decay = exp5.decay_data(losses, mu)
+    assert np.all(decay["empirical"] < 0)
+    ratios = exp5.ratio_data(losses, mu, decay["u"][::20], config.RATIO_OFFSET)
+    assert (ratios["ratio"] > 1).all()
+    assert ratios["within_bounds"].all()
+
+
+def test_exp5_theta_decreases_with_threshold_and_level(danish: pd.DataFrame) -> None:
+    losses = danish["loss"].to_numpy()
+    mu = float(losses.mean())
+    u = exp5.uniform_grid(10.0, 120.0, 0.25)
+    curves = exp5.curvature_curves(losses, u, mu, config.SMOOTHING_WINDOW)
+    assert np.all(np.diff(curves["theta"]) < 0)
+    assert curves["curvature"].shape == u.shape
+    assert curves["curvature"][0] > (u[0] - mu) ** -2.0
+    levels = exp5.level_table(losses, mu, {**curves, "u": u})
+    assert (levels["var_p"].diff().dropna() > 0).all()
+    assert (levels["theta_hat"].diff().dropna() < 0).all()

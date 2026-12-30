@@ -210,6 +210,10 @@ DANISH_CURVE_U_MIN = 10.0
 DANISH_CURVE_U_MAX = 120.0
 # Threshold ranges labelled e' > 0, transition and e' ~ 0 in paper Figure 7 (million DKK).
 PAPER_REGIME_RANGES = ((10.0, 35.5), (35.5, 69.0), (69.0, 120.0))
+# Threshold step of the theta, decay, ratio and curvature curves (million DKK); not specified in the paper.
+DANISH_CURVE_STEP = 0.25
+# Main tolerance of the transition regime (dimensionless); not specified in the paper (Remark 9).
+TRANSITION_EPSILON = 0.25
 # Fewest exceedances for an empirical curve point (count); not specified in the paper.
 DANISH_MIN_EXCEEDANCES = 3
 # Fewest exceedances for a GPD fit (count); not specified in the paper.
