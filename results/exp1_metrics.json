@@ -1,0 +1,26 @@
+{
+  "table1_entries": 120,
+  "table1_matching_entries": 116,
+  "max_rel_error_closed_vs_stop_loss": 1.3378520513640524e-10,
+  "max_rel_error_closed_vs_es": 1.6163981264583072e-10,
+  "max_abs_error_domain_lower": 2.4202861936828413e-14,
+  "max_rel_error_location_scale": 1.3378498309180031e-10,
+  "max_rel_error_derivative_proposition4": 9.657625499315259e-08,
+  "models_strictly_decreasing": 24,
+  "models_checked": 24,
+  "transform_inequalities_holding": 15,
+  "transform_inequalities_checked": 15,
+  "families_uniformly_ordered": 6,
+  "crossing_level_p_star": 0.9258732873913942,
+  "ratio_at_p_star": 1.129300342962363,
+  "theorem3_sign_agreement": {
+    "LN1_over_LN0.5": 1.0,
+    "LN1_over_t2": 1.0
+  },
+  "cross_family": {
+    "theta_LN1_p0.9": 0.14403203056483752,
+    "theta_LN1_p0.95": 0.04781178338482374,
+    "theta_t2_p0.9": 0.12499999999999534,
+    "theta_t2_p0.95": 0.055555555555438396
+  }
+}

@@ -12,10 +12,10 @@ QUAD_LIMIT = 500
 # --- Experiment 1: parametric loss models (paper Section 6) --------------------
 # Probability levels of the theta-index table (dimensionless); paper Table 1.
 TABLE1_LEVELS = (0.90, 0.95, 0.975, 0.99, 0.995)
-# Probability levels of the profile figures (dimensionless); paper Figures 1-2.
+# Levels of the profile value table (dimensionless); axis ticks of paper Figures 1-2.
 FIGURE_LEVELS = (0.80, 0.85, 0.90, 0.95)
-# Range of the plotted theta profiles (dimensionless); paper Section 6, p in (0.9, 1).
-PROFILE_P_MIN = 0.90
+# Range of the plotted theta profiles (dimensionless); paper Figures 1-2.
+PROFILE_P_MIN = 0.80
 PROFILE_P_MAX = 0.999
 # Number of grid points of each plotted profile (count); not specified in the paper.
 PROFILE_POINTS = 200
@@ -54,6 +54,38 @@ DERIVATIVE_STEP = 1e-4
 RATIO_LEVELS = (0.80, 0.85, 0.90, 0.925, 0.95)
 # Level that stands for p -> 1 in the ratio figure (dimensionless); not specified in the paper.
 RATIO_P_END = 0.9999
+# Bracket that contains the crossing of the t(2) and LogNormal(1) profiles (dimensionless); paper Figure 3.
+CROSSING_BRACKET = (0.90, 0.95)
+# Reported theta values, one row per level of TABLE1_LEVELS and one column per model in
+# table order (Exp, Normal, Uniform, t, LogNormal, Weibull, Gamma, GEV, Pareto); paper Table 1.
+PAPER_TABLE1 = (
+    (0.0767, 0.0369, 0.0125, 0.1250, 0.0630, 0.0406, 0.0490, 0.0737, 0.1440, 0.1064, 0.0541,
+     0.0267, 0.1422, 0.0989, 0.0684, 0.0500, 0.0059, 0.0613, 0.0998, 0.1745, 0.5655, 0.2721,
+     0.1332, 0.0946),
+    (0.0250, 0.0127, 0.0028, 0.0555, 0.0251, 0.0144, 0.0170, 0.0255, 0.0478, 0.0336, 0.0181,
+     0.0091, 0.0398, 0.0306, 0.0227, 0.0155, 0.0014, 0.0212, 0.0355, 0.0620, 0.1687, 0.0555,
+     0.0164, 0.0138),
+    (0.0092, 0.0048, 0.0007, 0.0263, 0.0110, 0.0056, 0.0065, 0.0099, 0.0184, 0.0123, 0.0068,
+     0.0034, 0.0137, 0.0110, 0.0085, 0.0059, 0.0003, 0.0081, 0.0142, 0.0255, 0.0672, 0.0366,
+     0.0177, 0.0120),
+    (0.0027, 0.0014, 0.0001, 0.0102, 0.0039, 0.0018, 0.0020, 0.0031, 0.0058, 0.0036, 0.0020,
+     0.0010, 0.0038, 0.0032, 0.0026, 0.0018, 0.0001, 0.0025, 0.0047, 0.0088, 0.0232, 0.0125,
+     0.0058, 0.0037),
+    (0.0011, 0.0006, 0.0000, 0.0050, 0.0019, 0.0008, 0.0008, 0.0013, 0.0025, 0.0015, 0.0008,
+     0.0004, 0.0015, 0.0013, 0.0011, 0.0008, 0.0000, 0.0011, 0.0021, 0.0041, 0.0109, 0.0058,
+     0.0026, 0.0016),
+)
+# Printed precision of the table entries (dimensionless); paper Table 1.
+TABLE1_DECIMALS = 4
+# Ratio R_p read from paper Figure 3 at p = 0.80, 0.85, 0.90, 0.95, 1.00 for LogNormal(1) over LogNormal(0.5).
+PAPER_RATIO_LN_LEVELS = (0.80, 0.85, 0.90, 0.95, 1.00)
+PAPER_RATIO_LN = (3.2, 3.4, 3.6, 4.0, 8.5)
+# Ratio R_p read from paper Figure 3 at p = 0.80, 0.85, 0.90, 0.9259, 1.00 for LogNormal(1) over t(2).
+PAPER_RATIO_T_LEVELS = (0.80, 0.85, 0.90, 0.9259, 1.00)
+PAPER_RATIO_T = (1.06, 1.09, 1.12, 1.13, 0.38)
+# Crossing level and ratio there (dimensionless); paper Section 6, Figure 3.
+PAPER_CROSSING_P = 0.9259
+PAPER_CROSSING_RATIO = 1.1293
 
 # --- Experiment 2: nonparametric estimation (paper Section 3) ------------------
 # Simulated loss models as (label, family, shape); not specified in the paper.

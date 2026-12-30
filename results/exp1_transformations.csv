@@ -1,0 +1,16 @@
+transform,kind,p,theta_X,theta_gX,inequality_holds
+x^2,convex,0.9,0.063740161,0.13350016,True
+x^2,convex,0.95,0.021394985,0.041916252,True
+x^2,convex,0.99,0.0024381898,0.0046071952,True
+exp(x),convex,0.9,0.063740161,0.12945184,True
+exp(x),convex,0.95,0.021394985,0.044937861,True
+exp(x),convex,0.99,0.0024381898,0.0059156547,True
+log(x),concave,0.9,0.063740161,0.026478369,True
+log(x),concave,0.95,0.021394985,0.0090448935,True
+log(x),concave,0.99,0.0024381898,0.0010088119,True
+sqrt(x),concave,0.9,0.063740161,0.042295998,True
+sqrt(x),concave,0.95,0.021394985,0.014409798,True
+sqrt(x),concave,0.99,0.0024381898,0.0016387488,True
+1-exp(-x),concave,0.9,0.063740161,0.033611263,True
+1-exp(-x),concave,0.95,0.021394985,0.010401878,True
+1-exp(-x),concave,0.99,0.0024381898,0.00093440538,True
