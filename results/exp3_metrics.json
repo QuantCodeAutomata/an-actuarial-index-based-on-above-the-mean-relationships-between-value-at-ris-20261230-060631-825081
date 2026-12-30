@@ -24,6 +24,8 @@
     0.3338930084279384
   ],
   "min_share_sign_rule_holds": 0.98,
+  "sign_rule_violations": 1,
+  "sign_rule_violations_with_var_j_above_mean": 0,
   "max_abs_var_rel_error_vs_reference": 0.0007541808573359177,
   "max_abs_theta_rel_error_vs_reference": 0.0032617760389106465
 }

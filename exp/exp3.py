@@ -88,6 +88,7 @@ def run_replication(components: np.ndarray, rho: float) -> tuple[list, list, lis
                 "theta_j_eq19": theta_19[j], "theta_j_numeric": theta_fd[j],
                 "theta_j_standalone": theta_j_alone[j],
                 "sign_rule_holds": bool((theta_19[j] > 0) == (theta_j_alone[j] > theta)),
+                "var_j_above_mean": bool(var_kernel[j] > mean_j[j]),
                 "fes_j": fes_j[j],
             })
         for b, values in kernel.items():
@@ -218,8 +219,9 @@ def main() -> None:
         print(f"rho={rho} done", flush=True)
 
     level_ref, component_ref = reference_tables()
+    component_frame = pd.DataFrame(component_rows)
     summary, contributions, stability = summarise(
-        pd.DataFrame(level_rows), pd.DataFrame(component_rows), pd.DataFrame(tuning_rows),
+        pd.DataFrame(level_rows), component_frame, pd.DataFrame(tuning_rows),
         level_ref, component_ref)
 
     main_rows = stability[
@@ -256,6 +258,9 @@ def main() -> None:
         "fes_bound_position_range": [summary["fes_bound_position"].min(),
                                      summary["fes_bound_position"].max()],
         "min_share_sign_rule_holds": contributions["share_sign_rule_holds"].min(),
+        "sign_rule_violations": int((~component_frame["sign_rule_holds"]).sum()),
+        "sign_rule_violations_with_var_j_above_mean":
+            int((~component_frame["sign_rule_holds"] & component_frame["var_j_above_mean"]).sum()),
         "max_abs_var_rel_error_vs_reference": (summary["var"] / summary["var_ref"] - 1).abs().max(),
         "max_abs_theta_rel_error_vs_reference":
             (summary["theta"] / summary["theta_ref"] - 1).abs().max(),
