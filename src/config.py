@@ -101,7 +101,7 @@ SAMPLE_SIZES = (100, 500, 1000, 5000, 20000, 100000)
 # Monte Carlo replications per model and sample size (count); not specified in the paper.
 REPLICATIONS = 500
 # Probability levels of the consistency study (dimensionless); not specified in the paper.
-CONSISTENCY_LEVELS = (0.95, 0.99)
+CONSISTENCY_LEVELS = (0.90, 0.95, 0.99)
 # Smallest n(1-p) for which an estimate is reported (count of exceedances); not specified in the paper.
 MIN_EXPECTED_EXCEEDANCES = 10
 # Relative half-width of the tolerance band around the true theta (dimensionless); not specified in the paper.

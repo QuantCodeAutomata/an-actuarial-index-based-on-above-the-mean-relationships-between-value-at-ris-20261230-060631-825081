@@ -1,0 +1,32 @@
+{
+  "replications": 500,
+  "max_abs_relative_bias_largest_n": 0.0027657459607802666,
+  "max_relative_rmse_largest_n": 0.1107893209012773,
+  "min_share_within_band_largest_n": 0.74,
+  "series_with_decreasing_rmse": 15,
+  "series_checked": 15,
+  "median_log_rmse_slope": -0.510745586966172,
+  "kernel_to_plugin_rmse_ratio_range": [
+    0.22949920048335154,
+    0.8269122775149264
+  ],
+  "kernel_to_plugin_fluctuation_ratio_range": [
+    0.20830944362773549,
+    0.5470868890443875
+  ],
+  "theorem2_max_es_rel_error": 3.764766276503906e-12,
+  "theorem2_max_var_rel_error": 1.3322676295501878e-15,
+  "identity9_max_rel_error": 5.664801960847399e-12,
+  "es_derivative_max_rel_error": 6.430727417239268e-08,
+  "empirical_theorem2_max_rms_rel_error_largest_n": {
+    "direct": 0.036693924247500516,
+    "kernel": 0.3580809234033317,
+    "plug-in": 0.036683643619924496
+  },
+  "smoothing_bias_max_es_rel_error": 0.08960513623983979,
+  "smoothing_bias_max_var_rel_error": 0.3587772424247674,
+  "median_abs_error_kernel_to_plugin_range": [
+    1.0648628892751026,
+    2.5998144985781577
+  ]
+}
